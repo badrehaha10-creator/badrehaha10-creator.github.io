@@ -24,7 +24,6 @@
 
     #frameOC { width: 100%; height: 650px; border: 0; border-radius: .5rem; }
     @media (max-width: 767px) { #frameOC { height: 520px; } }
-    pre#codiVist { max-height: 380px; overflow: auto; }
   </style>
 </head>
 <body data-bs-theme="light">
@@ -84,8 +83,7 @@
         <button class="btn btn-outline-secondary" id="bCopy"><i class="fa-solid fa-copy me-1"></i> Copiar codi</button>
         <button class="btn btn-outline-secondary" id="bDown"><i class="fa-solid fa-download me-1"></i> Descarregar .c</button>
       </div>
-      <iframe id="frameOC" title="OneCompiler"
-        src="https://onecompiler.com/embed/c?listenToEvents=true&hideNew=true&hideTitle=true&theme=light"></iframe>
+      <iframe id="frameOC" title="OneCompiler"></iframe>
       <p id="estat" class="text-body-secondary mt-3 mb-0">Prem «Run» dins de OneCompiler per executar.</p>
     </div></div>
   </main>
@@ -96,6 +94,10 @@
     const GITHUB_USUARI = "badrehaha10-creator";
     const GITHUB_REPO   = "badrehaha10-creator.github.io";
     const GITHUB_BRANCA = "main";
+
+    // OneCompiler SEMPRE en C, sense selector de llenguatge
+    const OC_URL = tema =>
+      "https://onecompiler.com/embed/c?listenToEvents=true&hideLanguageSelection=true&hideNew=true&hideNewFileOption=true&hideTitle=true&theme=" + tema;
 
     const LLICONS = [
       {f:"tecnob3.c", obj:"Entendre l'estructura bàsica d'un programa en C i com s'executa.",
@@ -112,13 +114,25 @@
 
     let codiActual = "", nomActual = "main.c", frameCarregat = false;
 
+    // OneCompiler corre en Linux: adapta el que és de Windows
+    function adaptaLinux(codi){
+      const shim =
+`#include <unistd.h>
+#define Sleep(ms) usleep((ms)*1000)
+`;
+      return codi
+        .replace(/#include\s*<windows\.h>/g, shim)
+        .replace(/system\(\s*"cls"\s*\)/g, 'system("clear")')
+        .replace(/system\(\s*"pause"\s*\)\s*;/g, '');
+    }
+
     // Mode clar/fosc (també canvia el tema de OneCompiler)
     $("themeToggle").addEventListener("click", () => {
       const fosc = document.body.getAttribute("data-bs-theme") !== "dark";
       document.body.setAttribute("data-bs-theme", fosc ? "dark" : "light");
       $("themeToggle").innerHTML = fosc ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
-      $("frameOC").src = "https://onecompiler.com/embed/c?listenToEvents=true&hideNew=true&hideTitle=true&theme=" + (fosc ? "dark" : "light");
       frameCarregat = false;
+      $("frameOC").src = OC_URL(fosc ? "dark" : "light");
     });
 
     function vista(v){
@@ -129,18 +143,19 @@
 
     // Envia codi (i dades) a l'iframe de OneCompiler
     function enviaAOneCompiler(){
+      if (!codiActual) return;
       const stdin = ["dadaPes","dadaH1","dadaH2","dadaH3"].map(x => $(x).value).filter(v => v !== "").join("\n");
       $("frameOC").contentWindow.postMessage({
         eventType: "populateCode",
         language: "c",
-        files: [{ name: nomActual, content: codiActual }],
+        files: [{ name: "main.c", content: adaptaLinux(codiActual) }],
         stdin: stdin
       }, "*");
       estat("Codi enviat. Prem «Run» dins de OneCompiler." + (stdin ? " (Si no veus les dades, enganxa-les a la pestanya STDIN.)" : ""));
     }
     $("frameOC").addEventListener("load", () => {
       frameCarregat = true;
-      setTimeout(() => { if (codiActual) enviaAOneCompiler(); }, 1500); // espera que l'editor estigui llest
+      setTimeout(enviaAOneCompiler, 1500); // espera que l'editor estigui llest
     });
     $("bEnviar").onclick = enviaAOneCompiler;
 
@@ -187,6 +202,7 @@
       a.download = nomActual; a.click(); estat("Fitxer C descarregat.");
     };
 
+    $("frameOC").src = OC_URL("light");
     carrega(0);
   </script>
 </body>
