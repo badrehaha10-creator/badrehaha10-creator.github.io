@@ -99,23 +99,34 @@
     const OC_URL = tema =>
       "https://onecompiler.com/embed/c?listenToEvents=true&hideLanguageSelection=true&hideNew=true&hideNewFileOption=true&hideTitle=true&theme=" + tema;
 
-    const LLICONS = [
-      {f:"exercici amb double", obj:"Entendre l'estructura bàsica d'un programa en C i com s'executa.",
-       con:["Llibreries amb #include","La funció main()","printf per mostrar text"]},
-      {f:"ecercici amb while", dades:true, obj:"Treballar amb funcions: escriure un tros de codi una vegada i reutilitzar-lo.",
-       con:["Definir i cridar una funció","Paràmetres i valor retornat","Variables i operacions"]},
-      {f:"exercici amb sacanf", obj:"Llegir dades que escriu l'usuari pel teclat amb scanf.",
-       con:["scanf i els especificadors (%d, %f, %s)","Declarar variables","Mostrar el resultat amb printf"]}
-      {f:"exercici amb funcion",
-  obj:"Aprendre a utilitzar funcions per demanar dades i calcular l'energia potencial, cinètica i mecànica.",
-  con:[
-    "Crear i utilitzar funcions",
-    "Demanar dades amb una funció",
-    "Paràmetres i valor retornat",
-    "Calcular energia potencial, cinètica i mecànica"
-  ]
-}
-    ];
+   const LLICONS = [
+  {
+    f:"exercici amb double",
+    obj:"Entendre l'estructura bàsica d'un programa en C i com s'executa.",
+    con:["Llibreries amb #include","La funció main()","printf per mostrar text"]
+  },
+  {
+    f:"exercici amb while",
+    dades:true,
+    obj:"Treballar amb funcions: escriure un tros de codi una vegada i reutilitzar-lo.",
+    con:["Definir i cridar una funció","Paràmetres i valor retornat","Variables i operacions"]
+  },
+  {
+    f:"exercici amb sacanf",
+    obj:"Llegir dades que escriu l'usuari pel teclat amb scanf.",
+    con:["scanf i els especificadors (%d, %f, %s)","Declarar variables","Mostrar el resultat amb printf"]
+  },
+  {
+    f:"exercici amb funcion",
+    obj:"Aprendre a utilitzar funcions per demanar dades i calcular l'energia potencial, cinètica i mecànica.",
+    con:[
+      "Crear i utilitzar funcions",
+      "Demanar dades amb una funció",
+      "Paràmetres i valor retornat",
+      "Calcular energia potencial, cinètica i mecànica"
+    ]
+  }
+];
 
     const $ = id => document.getElementById(id);
     const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
