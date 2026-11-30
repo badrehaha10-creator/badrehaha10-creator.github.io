@@ -99,7 +99,8 @@
     const OC_URL = tema =>
       "https://onecompiler.com/embed/c?listenToEvents=true&hideLanguageSelection=true&hideNew=true&hideNewFileOption=true&hideTitle=true&theme=" + tema;
 
-   const LLICONS = [
+
+const LLICONS = [
   {
     f:"exercici amb double",
     obj:"Entendre l'estructura bàsica d'un programa en C i com s'executa.",
@@ -124,22 +125,23 @@
       "Paràmetres i valor retornat",
       "Calcular energia potencial, cinètica i mecànica"
     ]
-  }
-{
-    f: "exercici amb printf",
-    obj: "Calcular i mostrar els resultats de l'energia potencial, cinètica i mecànica utilitzant printf.",
-    con: [
-        "Declaració de variables amb double",
-        "Ús de printf per mostrar informació",
-        "Càlcul de l'energia potencial",
-        "Càlcul de l'energia cinètica",
-        "Càlcul de l'energia mecànica"
+  },
+  {
+    f:"exercici amb printf",
+    obj:"Calcular i mostrar els resultats de l'energia potencial, cinètica i mecànica utilitzant printf.",
+    con:[
+      "Declaració de variables amb double",
+      "Ús de printf per mostrar informació",
+      "Càlcul de l'energia potencial",
+      "Càlcul de l'energia cinètica",
+      "Càlcul de l'energia mecànica"
     ]
-}
+  }
 ];
 
-    const $ = id => document.getElementById(id);
+
     const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    const $ = id => document.getElementById(id);
     const estat = m => { $("estat").textContent = m; };
 
     let codiActual = "", nomActual = "main.c", frameCarregat = false;
