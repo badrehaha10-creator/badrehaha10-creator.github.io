@@ -2,8 +2,6 @@
 #include <math.h> 
 
 int main() {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
 
     double ma = 1000;
     double g = 9.81;
