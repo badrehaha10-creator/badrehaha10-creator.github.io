@@ -1,0 +1,73 @@
+
+#include <stdio.h>
+#include <math.h>
+
+// Funcion para pedir los datos
+double demanar_valor(char missatge[], double min) {
+    double valor;
+
+    printf("%s: ", missatge);
+
+    while (scanf("%lf", &valor) != 1 || valor < min) {
+        printf("Error! Introduce un numero valido: ");
+        
+        while (getchar() != '\n');
+    }
+
+    return valor;
+}
+
+int main() {
+
+    // Variables iniciales
+    double g = 9.81;
+    double ma, h1, h2, h3;
+
+    // Pedir los datos utilizando la funcion
+    ma = demanar_valor("Introduce la masa (kg)", 0.01);
+    h1 = demanar_valor("Introduce la altura 1 (m)", 0);
+    h2 = demanar_valor("Introduce la altura 2 (m)", 0);
+    h3 = demanar_valor("Introduce la altura 3 (m)", 0);
+
+    // Energia potencial
+    double ep1 = ma * g * h1;
+    double ep2 = ma * g * h2;
+    double ep3 = ma * g * h3;
+
+    printf("\nENERGIA POTENCIAL:\n");
+    printf("EP1: %.2f J\n", ep1);
+    printf("EP2: %.2f J\n", ep2);
+    printf("EP3: %.2f J\n", ep3);
+
+    // Velocidad
+    double v1 = sqrt(2 * g * h1);
+    double v2 = sqrt(2 * g * h2);
+    double v3 = sqrt(2 * g * h3);
+
+    printf("\nVELOCIDAD:\n");
+    printf("V1: %.2f m/s\n", v1);
+    printf("V2: %.2f m/s\n", v2);
+    printf("V3: %.2f m/s\n", v3);
+
+    // Energia cinetica
+    double ec1 = 0.5 * ma * v1 * v1;
+    double ec2 = 0.5 * ma * v2 * v2;
+    double ec3 = 0.5 * ma * v3 * v3;
+
+    printf("\nENERGIA CINETICA:\n");
+    printf("EC1: %.2f J\n", ec1);
+    printf("EC2: %.2f J\n", ec2);
+    printf("EC3: %.2f J\n", ec3);
+
+    // Energia mecanica
+    double em1 = ep1 + ec1;
+    double em2 = ep2 + ec2;
+    double em3 = ep3 + ec3;
+
+    printf("\nENERGIA MECANICA:\n");
+    printf("EM1: %.2f J\n", em1);
+    printf("EM2: %.2f J\n", em2);
+    printf("EM3: %.2f J\n", em3);
+
+    return 0;
+}
