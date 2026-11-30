@@ -1,0 +1,68 @@
+
+#include <stdio.h>
+
+int main() {
+
+    // Variables inicials
+    double m = 1000.0;  // Massa en kg
+    double h1 = 100.0;  // Altura inicial en m
+    double h2 = 60.0;   // Altura 2 en m
+    double h3 = 20.0;   // Altura 3 en m
+    double g = 9.81;    // Gravetat en m/s2
+
+    double EP1, EP2, EP3;
+    double v1, v2, v3;
+    double EC1, EC2, EC3;
+    double EM1, EM2, EM3;
+
+    printf("\n");
+    printf("EXERCICI D'ENERGIA\n\n");
+
+    printf("Calcul de l'energia potencial, cinetica i mecanica.\n");
+    printf("Massa: %.2f kg\n", m);
+    printf("Altura 1: %.2f m\n", h1);
+    printf("Altura 2: %.2f m\n", h2);
+    printf("Altura 3: %.2f m\n\n", h3);
+
+    // Energia potencial
+    EP1 = m * g * h1;
+    EP2 = m * g * h2;
+    EP3 = m * g * h3;
+
+    // Velocitat
+    v1 = 0.0;
+    v2 = 0.0;
+    v3 = 0.0;
+
+    // Energia cinetica
+    EC1 = 0.5 * m * v1 * v1;
+    EC2 = 0.5 * m * v2 * v2;
+    EC3 = 0.5 * m * v3 * v3;
+
+    // Energia mecanica
+    EM1 = EP1 + EC1;
+    EM2 = EP2 + EC2;
+    EM3 = EP3 + EC3;
+
+    // Resultats
+    printf("========== RESULTATS ==========\n\n");
+
+    printf("POSICIO 1\n");
+    printf("Energia potencial = %.2f J\n", EP1);
+    printf("Energia cinetica = %.2f J\n", EC1);
+    printf("Energia mecanica = %.2f J\n\n", EM1);
+
+    printf("POSICIO 2\n");
+    printf("Energia potencial = %.2f J\n", EP2);
+    printf("Energia cinetica = %.2f J\n", EC2);
+    printf("Energia mecanica = %.2f J\n\n", EM2);
+
+    printf("POSICIO 3\n");
+    printf("Energia potencial = %.2f J\n", EP3);
+    printf("Energia cinetica = %.2f J\n", EC3);
+    printf("Energia mecanica = %.2f J\n", EM3);
+
+    printf("\n===============================\n");
+
+    return 0;
+}
