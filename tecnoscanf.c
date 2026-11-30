@@ -3,8 +3,7 @@
 #include <math.h> 
 
 int main() {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+ 
 
     double g = 9.81;
     double h1, h2, h3, ma;
