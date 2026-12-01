@@ -3,7 +3,7 @@
 
 int main() {
 
-    double ma = 1000;
+    double ma = 100;
     double g = 9.81;
     double h1 = 50;
     double h2 = 20;
