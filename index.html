@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -89,7 +90,6 @@
       background: var(--surface2);
       color: var(--accent);
     }
-
     /* PORTADA */
     .hero {
       position: relative;
@@ -155,7 +155,6 @@
       opacity: .13;
       text-align: center;
     }
-
     /* SECCIONS */
     .section-title {
       font-weight: 800;
@@ -233,7 +232,6 @@
       margin-top: 65px;
       text-align: center;
     }
-
     /* EXERCICIS C */
     .exercise-card {
       background: var(--surface);
@@ -292,8 +290,7 @@
     code {
       color: var(--accent2);
     }
-
-    /* APARTAT ALZHEIMER */
+    /* Estils de l’apartat Alzheimer */
     .science-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -364,6 +361,8 @@
     @media (max-width: 767px) {
       .protein-viewer { height: 340px; }
       .treatment-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
       .hero {
         padding: 42px 25px;
       }
@@ -426,8 +425,11 @@
 
     <!-- PORTADA -->
     <section class="hero mb-5">
+
       <div class="row align-items-center">
+
         <div class="col-lg-8">
+
           <div class="hero-label">
             <i class="fa-solid fa-circle"></i>
             PORTFOLIO PERSONAL
@@ -446,26 +448,36 @@
             <i class="fa-solid fa-code me-2"></i>
             Explorar projectes
           </button>
+
         </div>
 
         <div class="col-lg-4">
-          <div class="hero-decoration">&lt;/&gt;</div>
+          <div class="hero-decoration">
+            &lt;/&gt;
+          </div>
         </div>
+
       </div>
     </section>
 
     <!-- LLISTA DE PROJECTES -->
     <section id="llistaProjectes" class="mb-5" hidden>
+
       <h2 class="section-title">Els meus projectes de programació</h2>
+
       <p class="section-subtitle">
         Selecciona el projecte que vols consultar.
       </p>
+
       <div class="row g-3" id="targetaProjectes"></div>
+
     </section>
 
     <!-- ELS MEUS PROJECTES -->
     <section class="mb-5">
+
       <h2 class="section-title">Els meus projectes</h2>
+
       <p class="section-subtitle">
         Un espai per mostrar les meves idees, treballs i creacions.
       </p>
@@ -473,33 +485,47 @@
       <div class="row g-4">
 
         <div class="col-12">
+
           <div class="project-card">
+
             <div class="row align-items-center g-4">
+
               <div class="col-md-2 text-center">
+
                 <div class="project-icon mx-auto">
                   <i class="fa-solid fa-code"></i>
                 </div>
+
               </div>
 
               <div class="col-md-7">
+
                 <h3>Programació</h3>
+
                 <p>
                   Exercicis i projectes de programació utilitzant
                   diferents llenguatges.
                 </p>
+
                 <span class="project-tag">
                   C · Python · JavaScript
                 </span>
+
               </div>
 
               <div class="col-md-3">
+
                 <button class="btn btn-main w-100" id="bProjecteC">
                   <i class="fa-solid fa-arrow-right me-2"></i>
                   Veure projectes
                 </button>
+
               </div>
+
             </div>
+
           </div>
+
         </div>
 
         <div class="col-12">
@@ -510,7 +536,6 @@
                   <i class="fa-solid fa-brain"></i>
                 </div>
               </div>
-
               <div class="col-md-7">
                 <h3>Malaltia d'Alzheimer</h3>
                 <p>
@@ -519,7 +544,6 @@
                 </p>
                 <span class="project-tag">Biologia · Proteïnes · Aβ42</span>
               </div>
-
               <div class="col-md-3">
                 <button class="btn btn-main w-100" id="bAlzheimer">
                   <i class="fa-solid fa-arrow-right me-2"></i>
@@ -535,13 +559,18 @@
 
     <!-- SOBRE MI -->
     <section class="about-box">
+
       <div class="row align-items-center">
+
         <div class="col-md-2 text-center mb-3 mb-md-0">
+
           <i class="fa-solid fa-user-astronaut"
              style="font-size:4rem;color:var(--accent2)"></i>
+
         </div>
 
         <div class="col-md-10">
+
           <h2 class="section-title">Sobre mi</h2>
 
           <p class="mb-0">
@@ -554,23 +583,31 @@
           </p>
 
           <p class="mt-3 mb-0">
+
             <a class="institute-link"
                href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/"
                target="_blank" rel="noopener">
+
               <i class="fa-solid fa-graduation-cap me-2"></i>
               Institut Pompeu Fabra
               <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+
             </a>
+
           </p>
+
         </div>
       </div>
     </section>
 
     <footer class="footer">
+
       <p class="mb-1">
         <strong>BADR-EDDIN</strong> · Portfolio personal
       </p>
+
       <small>Creat per compartir projectes i aprenentatges.</small>
+
     </footer>
 
   </main>
@@ -581,66 +618,88 @@
     <h1 class="display-6 fw-bold mb-4" id="titolApartat"></h1>
 
     <div class="exercise-card">
+
       <div class="card-body">
+
         <h2 class="h5">
           <i class="fa-solid fa-bullseye me-2"></i>
           Objectiu
         </h2>
+
         <div id="obj"></div>
+
       </div>
     </div>
 
     <div class="exercise-card">
+
       <div class="card-body">
+
         <h2 class="h5">
           <i class="fa-solid fa-book me-2"></i>
           Conceptes clau
         </h2>
+
         <ul class="mb-0" id="con"></ul>
+
       </div>
     </div>
 
     <div class="exercise-card" id="panellDades" hidden>
+
       <div class="card-body">
+
         <h2 class="h5">⚙️ Les teves dades</h2>
 
         <div class="row g-2">
+
           <div class="col-6 col-md-3">
             <label class="form-label" for="dadaPes">Pes</label>
             <input type="number" step="any" id="dadaPes" class="form-control">
           </div>
+
           <div class="col-6 col-md-3">
             <label class="form-label" for="dadaH1">h1</label>
             <input type="number" step="any" id="dadaH1" class="form-control">
           </div>
+
           <div class="col-6 col-md-3">
             <label class="form-label" for="dadaH2">h2</label>
             <input type="number" step="any" id="dadaH2" class="form-control">
           </div>
+
           <div class="col-6 col-md-3">
             <label class="form-label" for="dadaH3">h3</label>
             <input type="number" step="any" id="dadaH3" class="form-control">
           </div>
+
         </div>
 
         <small class="text-body-secondary">
           Ordre: pes, h1, h2, h3 (el mateix que els scanf).
           Prem «Enviar a OneCompiler» després d'escriure-les.
         </small>
+
       </div>
     </div>
 
     <div class="exercise-card">
+
       <div class="card-body">
+
         <h2 class="h5">
+
           <i class="fa-solid fa-terminal me-2"></i>
           Executa el codi
+
           <small class="text-body-secondary fw-normal" id="nomFitxer"></small>
+
         </h2>
 
         <div id="err" class="text-danger mb-2"></div>
 
         <div class="d-flex gap-2 flex-wrap mb-3">
+
           <button class="btn btn-primary" id="bEnviar">
             <i class="fa-solid fa-paper-plane me-1"></i>
             Enviar a OneCompiler
@@ -655,6 +714,7 @@
             <i class="fa-solid fa-download me-1"></i>
             Descarregar .c
           </button>
+
         </div>
 
         <iframe id="frameOC" title="OneCompiler"></iframe>
@@ -662,12 +722,14 @@
         <p id="estat" class="text-body-secondary mt-3 mb-0">
           Prem «Run» dins de OneCompiler per executar.
         </p>
+
       </div>
     </div>
 
     <footer class="footer">
       BADR-EDDIN · Programació C
     </footer>
+
   </main>
 
   <!-- MALALTIA D'ALZHEIMER -->
@@ -681,7 +743,6 @@
         </span>
         <h1 class="display-6 fw-bold mb-0">Malaltia d'Alzheimer</h1>
       </div>
-
       <button class="btn btn-outline-secondary" id="bTornarAlzheimer">
         <i class="fa-solid fa-arrow-left me-2"></i>
         Tornar a l'inici
@@ -692,11 +753,7 @@
     <section class="science-card">
       <div class="row g-4 align-items-stretch">
         <div class="col-lg-7">
-          <h2>
-            <i class="fa-solid fa-bullseye me-2"></i>
-            1. Proteïna diana: beta-amiloide (Aβ42)
-          </h2>
-
+          <h2><i class="fa-solid fa-bullseye me-2"></i>1. Proteïna diana: beta-amiloide (Aβ42)</h2>
           <p>
             La beta-amiloide Aβ42 és un pèptid format per 42 aminoàcids que prové
             de la proteïna precursora APP. Es genera mitjançant l'acció de dos
@@ -706,13 +763,11 @@
             estructures, com oligòmers i fibril·les. Per aquest motiu, és una de
             les principals dianes estudiades en la investigació de l'Alzheimer.
           </p>
-
           <a class="science-source" href="https://doi.org/10.1046/j.1432-1033.2002.03271.x"
              target="_blank" rel="noopener">
             Font: Crescenzi et al. (2002), European Journal of Biochemistry · Llegir article
             <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
           </a>
-
           <p class="mt-3 mb-0">
             <small class="text-body-secondary">
               La figura 3D mostra l'estructura 1IYT, determinada mitjançant
@@ -720,7 +775,6 @@
             </small>
           </p>
         </div>
-
         <div class="col-lg-5">
           <div class="protein-panel">
             <div id="protein3d" class="protein-viewer"
@@ -734,11 +788,7 @@
 
     <!-- 2. DEFINICIÓ D'ALZHEIMER -->
     <section class="science-card">
-      <h2>
-        <i class="fa-solid fa-brain me-2"></i>
-        2. Què és la malaltia d'Alzheimer?
-      </h2>
-
+      <h2><i class="fa-solid fa-brain me-2"></i>2. Què és la malaltia d'Alzheimer?</h2>
       <p>
         La malaltia d'Alzheimer és una malaltia neurodegenerativa progressiva
         que afecta el funcionament del cervell. Es caracteritza per un
@@ -748,7 +798,6 @@
         alteracions i pèrdua de connexions entre les neurones. Amb el temps,
         la malaltia pot dificultar la realització de les activitats quotidianes.
       </p>
-
       <a class="science-source" href="https://www.nature.com/articles/s41572-021-00269-y"
          target="_blank" rel="noopener">
         Font: Knopman et al. (2021), Nature Reviews Disease Primers · Llegir article
@@ -758,11 +807,7 @@
 
     <!-- 3. PAPER DE L'Aβ42 -->
     <section class="science-card">
-      <h2>
-        <i class="fa-solid fa-diagram-project me-2"></i>
-        3. Què fa l'Aβ42 en la malaltia d'Alzheimer?
-      </h2>
-
+      <h2><i class="fa-solid fa-diagram-project me-2"></i>3. Què fa l'Aβ42 en la malaltia d'Alzheimer?</h2>
       <p>
         En la malaltia d'Alzheimer, el pèptid Aβ42 pot agrupar-se i formar
         estructures anomenades oligòmers i fibril·les. Alguns d'aquests agregats
@@ -772,7 +817,6 @@
         patològics del cervell. Per això, els investigadors estudien com
         modificar aquest procés d'agregació.
       </p>
-
       <a class="science-source" href="https://doi.org/10.2174/156720511798192682"
          target="_blank" rel="noopener">
         Font: Rigacci et al. (2011), Current Alzheimer Research · Llegir article
@@ -782,11 +826,7 @@
 
     <!-- 4. TRACTAMENTS ACTUALS -->
     <section class="science-card">
-      <h2>
-        <i class="fa-solid fa-flask me-2"></i>
-        4. Existeix una cura per a l'Alzheimer?
-      </h2>
-
+      <h2><i class="fa-solid fa-flask me-2"></i>4. Existeix una cura per a l'Alzheimer?</h2>
       <p>
         Actualment, no existeix una cura definitiva per a la malaltia
         d'Alzheimer. Tanmateix, s'han desenvolupat tractaments que actuen sobre
@@ -806,7 +846,6 @@
             persones en fases inicials, va reduir els marcadors d'amiloide i va
             alentir moderadament el deteriorament cognitiu i funcional.
           </p>
-
           <a class="science-source" href="https://doi.org/10.1056/NEJMoa2212948"
              target="_blank" rel="noopener">
             Font: van Dyck et al. (2023), The New England Journal of Medicine · Llegir estudi
@@ -822,7 +861,6 @@
             fases inicials, va reduir les plaques i va alentir la progressió
             dels símptomes en els grups estudiats.
           </p>
-
           <a class="science-source" href="https://doi.org/10.1001/jama.2023.13239"
              target="_blank" rel="noopener">
             Font: Sims et al. (2023), JAMA · Llegir estudi
@@ -840,314 +878,21 @@
       </p>
     </section>
 
-    <!-- 5. DOCKING I REDOCKING -->
-    <section class="science-card">
-      <h2>
-        <i class="fa-solid fa-puzzle-piece me-2"></i>
-        5. Docking molecular i redocking
-      </h2>
-
-      <p>
-        El docking molecular és una simulació informàtica que intenta predir
-        com podria col·locar-se una molècula petita sobre una altra estructura
-        molecular. El programa prova diferents orientacions i calcula una
-        puntuació aproximada per comparar les possibles unions. En aquest
-        projecte, aquesta tècnica es podria utilitzar per estudiar molècules
-        que interactuïn amb la beta-amiloide Aβ42 o que puguin modificar-ne
-        l'agregació.
-      </p>
-
-      <p>
-        El redocking és una prova de validació: es torna a col·locar
-        informàticament un lligand que ja apareix unit a una proteïna en una
-        estructura experimental i es compara la posició calculada amb la
-        posició original. L'estructura 1IYT que es mostra en aquesta pàgina
-        no conté cap fàrmac o lligand unit; per tant, amb aquest fitxer no es
-        pot fer el redocking clàssic d'un lligand co-cristal·litzat.
-      </p>
-
-      <a class="science-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3503341/"
-         target="_blank" rel="noopener">
-        Font: Lemkul i Bevan (2012), ACS Chemical Neuroscience · Llegir article
-        <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-      </a>
-    </section>
-
-    <!-- 6. ZONES D'INTERACCIÓ -->
-    <section class="science-card">
-      <h2>
-        <i class="fa-solid fa-crosshairs me-2"></i>
-        6. Zones d'interacció de l'Aβ42
-      </h2>
-
-      <p>
-        A diferència d'un enzim amb un lloc actiu ben definit, la beta-amiloide
-        és un pèptid flexible que pot adoptar diferents conformacions i formar
-        agregats. Per això, no es pot afirmar que tingui quatre cavitats fixes
-        de docking només observant el model 1IYT. Les zones d'interacció que
-        apareixen en una simulació depenen de la conformació estudiada, de la
-        molècula seleccionada i de si s'analitza Aβ42 individual o en forma
-        d'agregat.
-      </p>
-
-      <p>
-        El fitxer 1IYT conté un conjunt de conformacions obtingudes per RMN.
-        Abans d'assenyalar punts d'unió concrets, caldria escollir i preparar
-        l'estructura adequada i després analitzar els resultats del docking.
-        Així evitarem presentar cavitats o residus com si ja s'haguessin
-        identificat experimentalment en aquest projecte.
-      </p>
-
-      <a class="science-source" href="https://www.rcsb.org/structure/1IYT"
-         target="_blank" rel="noopener">
-        Font: RCSB Protein Data Bank · Estructura 1IYT
-        <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-      </a>
-      <br>
-      <a class="science-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3503341/"
-         target="_blank" rel="noopener">
-        Font: Lemkul i Bevan (2012) · Limitacions del docking amb Aβ
-        <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-      </a>
-    </section>
-
-    <!-- 7. ENERGIA D'UNIÓ -->
-    <section class="science-card">
-      <h2>
-        <i class="fa-solid fa-bolt me-2"></i>
-        7. Energia d'unió i afinitat
-      </h2>
-
-      <p>
-        Els programes de docking calculen una puntuació energètica aproximada
-        per valorar com encaixa una molècula en una zona d'interacció. Sovint
-        s'expressa en kcal/mol. En una mateixa eina i amb les mateixes
-        condicions, una puntuació més negativa acostuma a indicar una unió
-        prevista més favorable.
-      </p>
-
-      <p>
-        Aquest valor és una estimació computacional i no demostra per si sol
-        que una molècula sigui un medicament eficaç. Per comparar resultats
-        cal utilitzar el mateix programa, la mateixa preparació de les
-        estructures i unes condicions equivalents. Com que encara no s'ha
-        realitzat una simulació de docking amb una molècula seleccionada,
-        aquesta pàgina no presenta valors d'energia ni resultats inventats.
-      </p>
-
-      <a class="science-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3503341/"
-         target="_blank" rel="noopener">
-        Font: Lemkul i Bevan (2012), ACS Chemical Neuroscience · Llegir article
-        <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-      </a>
-    </section>
-
-    <!-- 8. MECANISME DE FORMACIÓ -->
-    <section class="science-card">
-      <h2>
-        <i class="fa-solid fa-arrow-right-arrow-left me-2"></i>
-        8. Mecanisme de formació i acumulació de l'Aβ42
-      </h2>
-
-      <div class="treatment-grid">
-        <article class="treatment-item">
-          <h3>1. Formació del pèptid</h3>
-          <p>
-            La proteïna precursora APP pot ser tallada per la beta-secretasa
-            i la gamma-secretasa. Aquest procés pot alliberar pèptids
-            beta-amiloides, entre ells Aβ42.
-          </p>
-        </article>
-
-        <article class="treatment-item">
-          <h3>2. Agregació</h3>
-          <p>
-            Les molècules d'Aβ42 poden unir-se entre elles i formar primer
-            petits agregats solubles, anomenats oligòmers, i després
-            estructures més grans com les fibril·les.
-          </p>
-        </article>
-
-        <article class="treatment-item">
-          <h3>3. Efectes neuronals</h3>
-          <p>
-            Alguns agregats poden alterar la comunicació entre neurones i
-            afectar les sinapsis, que són les connexions que permeten
-            transmetre senyals entre cèl·lules nervioses.
-          </p>
-        </article>
-
-        <article class="treatment-item">
-          <h3>4. Acumulació</h3>
-          <p>
-            L'acumulació de beta-amiloide contribueix a les alteracions
-            característiques de la malaltia. Aquest procés és una de les
-            línies principals d'investigació sobre l'Alzheimer.
-          </p>
-        </article>
-      </div>
-
-      <a class="science-source" href="https://www.nature.com/articles/s41572-021-00269-y"
-         target="_blank" rel="noopener">
-        Font: Knopman et al. (2021), Nature Reviews Disease Primers · Llegir article
-        <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-      </a>
-    </section>
-
-    <!-- 9. EINES DE SIMULACIÓ -->
-    <section class="science-card">
-      <h2>
-        <i class="fa-solid fa-laptop-code me-2"></i>
-        9. Eines de visualització i simulació
-      </h2>
-
-      <div class="treatment-grid">
-        <article class="treatment-item">
-          <h3>RCSB Protein Data Bank</h3>
-          <p>
-            Base de dades utilitzada per consultar i obtenir estructures
-            moleculars. En aquest projecte, d'aquí prové l'estructura 1IYT
-            de la beta-amiloide Aβ42.
-          </p>
-          <a class="science-source" href="https://www.rcsb.org/structure/1IYT"
-             target="_blank" rel="noopener">Consultar 1IYT</a>
-        </article>
-
-        <article class="treatment-item">
-          <h3>3Dmol.js</h3>
-          <p>
-            Biblioteca JavaScript que s'utilitza en aquesta pàgina per
-            representar la proteïna en tres dimensions i permetre que
-            l'usuari la pugui explorar visualment.
-          </p>
-          <a class="science-source" href="https://3dmol.org/"
-             target="_blank" rel="noopener">Web oficial de 3Dmol.js</a>
-        </article>
-
-        <article class="treatment-item">
-          <h3>UCSF ChimeraX</h3>
-          <p>
-            Programa de visualització molecular que es pot utilitzar per
-            inspeccionar estructures, seleccionar regions i observar
-            possibles interaccions entre molècules.
-          </p>
-          <a class="science-source" href="https://www.cgl.ucsf.edu/chimerax/"
-             target="_blank" rel="noopener">Web oficial de ChimeraX</a>
-        </article>
-
-        <article class="treatment-item">
-          <h3>Open Babel i QuickVina</h3>
-          <p>
-            Open Babel permet convertir i preparar fitxers químics. QuickVina
-            és un motor de docking que podria utilitzar-se per estimar
-            possibles posicions d'unió i puntuacions energètiques quan es
-            defineixin una estructura i una molècula adequades.
-          </p>
-          <a class="science-source" href="https://openbabel.org/"
-             target="_blank" rel="noopener">Open Babel</a>
-          <span class="text-body-secondary mx-1">·</span>
-          <a class="science-source" href="https://qvina.github.io/"
-             target="_blank" rel="noopener">QuickVina</a>
-        </article>
-      </div>
-
-      <p class="mt-3 mb-0">
-        <small class="text-body-secondary">
-          Nota: el visor 3D és la part que ja funciona en aquesta web. Les eines
-          de preparació i docking es presenten com a opcions per a una futura
-          simulació; no s'afirma que ja s'hagin executat.
-        </small>
-      </p>
-    </section>
-
-    <!-- 10. REFERÈNCIES -->
-    <section class="science-card">
-      <h2>
-        <i class="fa-solid fa-book-open me-2"></i>
-        10. Referències bibliogràfiques (APA 7)
-      </h2>
-
-      <ol class="mb-0">
-        <li class="mb-3">
-          Crescenzi, O., Tomaselli, S., Guerrini, R., Salvadori, S., D'Ursi,
-          A. M., Temussi, P. A., &amp; Picone, D. (2002). Solution structure
-          of the Alzheimer amyloid β-peptide (1–42) in an apolar microenvironment.
-          <em>European Journal of Biochemistry, 269</em>(22), 5642–5648.
-          <a class="science-source" href="https://doi.org/10.1046/j.1432-1033.2002.03271.x"
-             target="_blank" rel="noopener">https://doi.org/10.1046/j.1432-1033.2002.03271.x</a>
-        </li>
-
-        <li class="mb-3">
-          Knopman, D. S., Amieva, H., Petersen, R. C., Chételat, G., Holtzman,
-          D. M., Hyman, B. T., Nixon, R. A., &amp; Jones, D. T. (2021).
-          Alzheimer disease. <em>Nature Reviews Disease Primers, 7</em>, 33.
-          <a class="science-source" href="https://doi.org/10.1038/s41572-021-00269-y"
-             target="_blank" rel="noopener">https://doi.org/10.1038/s41572-021-00269-y</a>
-        </li>
-
-        <li class="mb-3">
-          Lemkul, J. A., &amp; Bevan, D. R. (2012). The role of molecular
-          simulations in the development of inhibitors of amyloid β-peptide
-          aggregation for the treatment of Alzheimer's disease.
-          <em>ACS Chemical Neuroscience, 3</em>(11), 845–856.
-          <a class="science-source" href="https://doi.org/10.1021/cn300091a"
-             target="_blank" rel="noopener">https://doi.org/10.1021/cn300091a</a>
-        </li>
-
-        <li class="mb-3">
-          Rigacci, S., Guidotti, V., Bucciantini, M., Nichino, D., Relini, A.,
-          Berti, A., &amp; Stefani, M. (2011). Aβ(1-42) aggregates into non-toxic
-          amyloid assemblies in the presence of the natural polyphenol
-          oleuropein aglycon. <em>Current Alzheimer Research, 8</em>(8), 841–852.
-          <a class="science-source" href="https://doi.org/10.2174/156720511798192682"
-             target="_blank" rel="noopener">https://doi.org/10.2174/156720511798192682</a>
-        </li>
-
-        <li class="mb-3">
-          van Dyck, C. H., Swanson, C. J., Aisen, P., Bateman, R. J., Chen,
-          C., Gee, M., Kanekiyo, M., Li, D., Reyderman, L., Cohen, S.,
-          Froelich, L., Katayama, S., Sabbagh, M., Vellas, B., Watson, D.,
-          Dhadda, S., Irizarry, M., Kramer, L. D., &amp; Iwatsubo, T. (2023).
-          Lecanemab in early Alzheimer's disease. <em>The New England Journal
-          of Medicine, 388</em>(1), 9–21.
-          <a class="science-source" href="https://doi.org/10.1056/NEJMoa2212948"
-             target="_blank" rel="noopener">https://doi.org/10.1056/NEJMoa2212948</a>
-        </li>
-
-        <li class="mb-3">
-          Sims, J. R., Zimmer, J. A., Evans, C. D., et al. (2023). Donanemab
-          in early symptomatic Alzheimer disease: The TRAILBLAZER-ALZ 2
-          randomized clinical trial. <em>JAMA, 330</em>(6), 512–527.
-          <a class="science-source" href="https://doi.org/10.1001/jama.2023.13239"
-             target="_blank" rel="noopener">https://doi.org/10.1001/jama.2023.13239</a>
-        </li>
-
-        <li>
-          RCSB Protein Data Bank. (2003). <em>Solution structure of the
-          Alzheimer's disease amyloid beta-peptide (1-42)</em> (PDB ID: 1IYT).
-          <a class="science-source" href="https://doi.org/10.2210/pdb1IYT/pdb"
-             target="_blank" rel="noopener">https://doi.org/10.2210/pdb1IYT/pdb</a>
-        </li>
-      </ol>
-    </section>
-
     <footer class="footer">
       BADR-EDDIN · Projecte sobre la malaltia d'Alzheimer
     </footer>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
 
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
   <script>
     /* Configuració */
     const GITHUB_USUARI = "badrehaha10-creator";
     const GITHUB_REPO = "badrehaha10-creator.github.io";
     const GITHUB_BRANCA = "main";
-
     const OC_URL = tema =>
       "https://onecompiler.com/embed/c?listenToEvents=true&hideLanguageSelection=true&hideNew=true&hideNewFileOption=true&hideTitle=true&theme=" + tema;
-
     /* Llista d’exercicis */
     const LLICONS = [
       {
@@ -1199,41 +944,32 @@
         ]
       }
     ];
-
     /* Variables */
     const esc = s =>
       s.replace(/&/g,"&amp;")
        .replace(/</g,"&lt;")
        .replace(/>/g,"&gt;");
-
     const $ = id => document.getElementById(id);
-
     const estat = m => {
       $("estat").textContent = m;
     };
-
     let codiActual = "";
     let nomActual = "main.c";
     let frameCarregat = false;
-
     /* Canviar el tema */
     $("themeToggle").addEventListener("click", () => {
       const fosc =
         document.body.getAttribute("data-bs-theme") !== "dark";
-
       document.body.setAttribute(
         "data-bs-theme",
         fosc ? "dark" : "light"
       );
-
       $("themeToggle").innerHTML = fosc
         ? '<i class="fa-solid fa-sun"></i>'
         : '<i class="fa-solid fa-moon"></i>';
-
       frameCarregat = false;
       $("frameOC").src = OC_URL(fosc ? "dark" : "light");
     });
-
     /* Adaptar el codi per a OneCompiler */
     function adaptaLinux(codi) {
       const shim =
@@ -1243,53 +979,38 @@
 #define SetConsoleOutputCP(x) ((void)0)
 #define SetConsoleCP(x) ((void)0)
 `;
-
       return codi
         .replace(/#include\s*<windows\.h>/g, shim)
         .replace(/system\(\s*"cls"\s*\)/g, 'system("clear")')
         .replace(/system\(\s*"pause"\s*\)\s*;/g, '');
     }
-
     /* Carregar el model 3D de la proteïna */
     let visorProteina = null;
-
     async function carregaProteina() {
       const zona = $("protein3d");
-
       if (visorProteina) {
         visorProteina.resize();
         return;
       }
-
       if (!window.$3Dmol) {
         zona.textContent = "No s'ha pogut carregar el visor 3D.";
         return;
       }
-
       try {
         const resposta = await fetch("https://files.rcsb.org/download/1IYT.pdb");
-
-        if (!resposta.ok) {
-          throw new Error("No s'ha trobat el model.");
-        }
-
+        if (!resposta.ok) throw new Error("No s'ha trobat el model.");
         const pdb = await resposta.text();
         zona.textContent = "";
-
         visorProteina = $3Dmol.createViewer(zona, {
           backgroundColor: "#101827",
           antialias: true
         });
-
         visorProteina.addModel(pdb, "pdb");
-
         visorProteina.setStyle({}, {
           cartoon: { color: "spectrum" }
         });
-
         visorProteina.zoomTo();
         visorProteina.render();
-
       } catch (error) {
         zona.textContent = "No s'ha pogut carregar la proteïna. Torna-ho a provar més tard.";
       }
@@ -1300,33 +1021,23 @@
       $("vistaInici").hidden = v !== "inici";
       $("vistaC").hidden = v !== "c";
       $("vistaAlzheimer").hidden = v !== "alzheimer";
-
-      if (v === "alzheimer") {
-        carregaProteina();
-      }
-
+      if (v === "alzheimer") carregaProteina();
       window.scrollTo(0,0);
     }
-
     $("lnkInici").onclick = e => {
       e.preventDefault();
       vista("inici");
     };
-
     $("bAlzheimer").onclick = () => vista("alzheimer");
-
     $("bMenuAlzheimer").onclick = e => {
       e.preventDefault();
       vista("alzheimer");
     };
-
     $("bTornarAlzheimer").onclick = () => vista("inici");
-
     /* Mostrar els projectes de C */
     function mostraProjectes() {
       vista("inici");
       $("llistaProjectes").hidden = false;
-
       $("targetaProjectes").innerHTML = LLICONS.map((ll, i) => `
         <div class="col-md-6 col-lg-4">
           <div class="project-card h-100">
@@ -1343,7 +1054,6 @@
           </div>
         </div>
       `).join("");
-
       $("targetaProjectes")
         .querySelectorAll("[data-projecte]")
         .forEach(b => {
@@ -1351,17 +1061,14 @@
             obre(Number(b.dataset.projecte));
           });
         });
-
       $("llistaProjectes").scrollIntoView({
         behavior: "smooth",
         block: "start"
       });
     }
-
     /* Enviar el codi a OneCompiler */
     function enviaAOneCompiler() {
       if (!codiActual) return;
-
       const stdin = [
         "dadaPes",
         "dadaH1",
@@ -1371,7 +1078,6 @@
       .map(x => $(x).value)
       .filter(v => v !== "")
       .join("\n");
-
       $("frameOC").contentWindow.postMessage({
         eventType: "populateCode",
         language: "c",
@@ -1381,7 +1087,6 @@
         }],
         stdin: stdin
       }, "*");
-
       estat(
         "Codi enviat. Prem «Run» dins de OneCompiler." +
         (stdin
@@ -1389,30 +1094,23 @@
           : "")
       );
     }
-
     $("frameOC").addEventListener("load", () => {
       frameCarregat = true;
       setTimeout(enviaAOneCompiler, 1500);
     });
-
     $("bEnviar").onclick = enviaAOneCompiler;
-
     /* Carregar un exercici */
     async function carrega(i) {
       const ll = LLICONS[i];
-
       $("nomApartatMenu").textContent = ll.f;
       $("titolApartat").textContent = ll.f;
       $("obj").textContent = ll.obj;
-
       $("con").innerHTML = ll.con
         .map(c => "<li>" + esc(c) + "</li>")
         .join("");
-
       $("nomFitxer").textContent = "· " + ll.f;
       $("panellDades").hidden = !ll.dades;
       $("err").textContent = "";
-
       [
         "dadaPes",
         "dadaH1",
@@ -1421,58 +1119,45 @@
       ].forEach(id => {
         $(id).value = "";
       });
-
       nomActual = ll.f;
       codiActual = "";
-
       try {
         const r = await fetch(
           `https://raw.githubusercontent.com/${GITHUB_USUARI}/${GITHUB_REPO}/${GITHUB_BRANCA}/${ll.f}`
         );
-
         if (!r.ok) throw 0;
-
         codiActual = (await r.text()).replace(/\r/g,"");
-
         if (frameCarregat) {
           enviaAOneCompiler();
         }
-
       } catch(e) {
         $("err").textContent =
           "No s'ha pogut carregar " + ll.f +
           ". Revisa la configuració (usuari, repositori i branca).";
       }
     }
-
     /* Obrir un projecte */
     const obre = i => {
       vista("c");
       carrega(i);
     };
-
     /* Botons de la portada */
     $("bExplorarC").onclick = mostraProjectes;
     $("bProjecteC").onclick = mostraProjectes;
-
     /* Crear el menú */
     LLICONS.forEach((ll,i) => {
       const li = document.createElement("li");
-
       li.innerHTML =
         '<a class="dropdown-item" href="#">' +
         '<i class="fa-solid fa-code me-1"></i> ' +
         esc(ll.f) +
         '</a>';
-
       li.firstChild.onclick = e => {
         e.preventDefault();
         obre(i);
       };
-
       $("menuC").appendChild(li);
     });
-
     /* Copiar el codi */
     $("bCopy").onclick = async () => {
       try {
@@ -1482,21 +1167,16 @@
         estat("No s'ha pogut copiar: " + e.message);
       }
     };
-
     /* Descarregar el codi */
     $("bDown").onclick = () => {
       const a = document.createElement("a");
-
       a.href = URL.createObjectURL(
         new Blob([codiActual], { type: "text/plain" })
       );
-
       a.download = nomActual;
       a.click();
-
       estat("Fitxer C descarregat.");
     };
-
     /* Iniciar la pàgina */
     $("frameOC").src = OC_URL("dark");
   </script>
