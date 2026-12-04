@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badr-Eddin | Portfolio</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --bg: #080d1b;
+      --surface: #111a2e;
+      --surface2: #17233b;
+      --text: #edf4ff;
+      --muted: #9aabc5;
+      --border: rgba(148, 163, 184, .17);
+      --glow: rgba(56, 189, 248, .15);
+    }
+    [data-bs-theme="light"] {
+      --bg: #f2f6ff;
+      --surface: #ffffff;
+      --surface2: #eaf0ff;
+      --text: #14213d;
+      --muted: #64748b;
+      --border: rgba(51, 65, 85, .15);
+      --glow: rgba(56, 189, 248, .12);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background .3s, color .3s;
+    }
+    a {
+      color: var(--accent);
+    }
+    .navbar {
+      background: var(--surface) !important;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(15px);
+    }
+    .navbar-brand {
+      color: var(--text) !important;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .navbar .nav-link {
+      color: var(--text);
+    }
+    .navbar .nav-link:hover {
+      color: var(--accent);
+    }
+    .navbar-toggler {
+      border-color: var(--border);
+    }
+    .navbar-toggler-icon {
+      filter: invert(.7);
+    }
+    .logo {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+    }
+    #themeToggle {
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 1rem;
+    }
+    .dropdown-menu {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .dropdown-item {
+      color: var(--text);
+    }
+    .dropdown-item:hover {
+      background: var(--surface2);
+      color: var(--accent);
+    }
+
+    /* PORTADA */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 75px 45px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(167,139,250,.22), transparent 35%),
+        radial-gradient(circle at 10% 90%, rgba(56,189,248,.19), transparent 35%),
+        var(--surface);
+      box-shadow: 0 20px 70px rgba(0,0,0,.15);
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      background: var(--glow);
+      border: 1px solid rgba(56,189,248,.25);
+      border-radius: 30px;
+      padding: 8px 15px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-description {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 650px;
+      line-height: 1.8;
+    }
+    .btn-main {
+      background: linear-gradient(100deg, #0284c7, #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-weight: 600;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-main:hover {
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(56,189,248,.25);
+    }
+    .hero-decoration {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: clamp(5rem, 12vw, 9rem);
+      opacity: .13;
+      text-align: center;
+    }
+
+    /* SECCIONS */
+    .section-title {
+      font-weight: 800;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .project-card {
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 25px;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 35px var(--glow);
+    }
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      font-size: 1.4rem;
+      color: var(--accent);
+      background: var(--glow);
+      margin-bottom: 18px;
+    }
+    .project-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .project-card p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .project-tag {
+      display: inline-block;
+      font-size: .75rem;
+      color: var(--accent);
+      background: var(--glow);
+      border-radius: 20px;
+      padding: 5px 10px;
+      margin-top: 5px;
+    }
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .about-box p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .institute-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .institute-link:hover {
+      color: var(--accent2);
+      text-decoration: underline;
+    }
+    .footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      padding: 25px 0;
+      margin-top: 65px;
+      text-align: center;
+    }
+
+    /* EXERCICIS C */
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .exercise-card .card-body {
+      padding: 24px;
+    }
+    .exercise-card h2 {
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .form-control {
+      background: var(--surface2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .form-control:focus {
+      background: var(--surface2);
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 .2rem var(--glow);
+    }
+    .form-label {
+      color: var(--text);
+    }
+    .btn-primary {
+      background: linear-gradient(100deg, #0284c7, #7c3aed);
+      border: none;
+    }
+    .btn-outline-secondary {
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline-secondary:hover {
+      background: var(--surface2);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    #frameOC {
+      width: 100%;
+      height: 650px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+    }
+    #titolApartat {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+    code {
+      color: var(--accent2);
+    }
+
+    /* APARTAT ALZHEIMER */
+    .science-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    .science-card h2 {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+    .science-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .science-source {
+      display: inline-block;
+      font-size: .88rem;
+      margin-top: 5px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .science-source:hover {
+      color: var(--accent2);
+      text-decoration: underline;
+    }
+    .protein-viewer {
+      width: 100%;
+      height: 390px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #101827;
+    }
+    .protein-panel {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      height: 100%;
+    }
+    .protein-panel small {
+      color: var(--muted);
+      display: block;
+      line-height: 1.5;
+      margin-top: 9px;
+    }
+    .treatment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .treatment-item {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+    }
+    .treatment-item h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+    @media (max-width: 767px) {
+      .protein-viewer { height: 340px; }
+      .treatment-grid { grid-template-columns: 1fr; }
+      .hero {
+        padding: 42px 25px;
+      }
+      .hero-decoration {
+        display: none;
+      }
+      #frameOC {
+        height: 520px;
+      }
+    }
+
+    /* DISSENY DEL PROJECTE D'ALZHEIMER */
+    .protein-top-card { padding: 22px; }
+    .protein-viewer {
+      width: 100%;
+      height: 390px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #101827;
+      overflow: hidden;
+    }
+    .science-photo {
+      display: block;
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .aggregation-step {
+      height: 100%;
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--surface2);
+    }
+    .aggregation-step span {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+    .aggregation-step h3 {
+      color: var(--accent2);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 9px 0;
+    }
+    .aggregation-step p { color: var(--muted); margin: 0; line-height: 1.65; }
+    @media (max-width: 767px) {
+      .protein-viewer { height: 360px; }
+      .science-photo { height: 230px; }
+    }
+
+  </style>
+</head>
+
+<body data-bs-theme="dark">
+
+  <!-- MENU PRINCIPAL -->
+  <nav class="navbar navbar-expand-lg shadow sticky-top">
+    <div class="container">
+
+      <a class="navbar-brand d-flex align-items-center" href="#" id="lnkInici">
+        <img src="logo.png" alt="Logo" class="logo rounded-circle me-2"
+             onerror="this.style.display='none'">
+        <span>BADR-EDDIN</span>
+      </a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-label="Menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#"
+               role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-code me-1"></i>
+              <span id="nomApartatMenu">Programació C</span>
+            </a>
+            <ul class="dropdown-menu" id="menuC"></ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" id="bMenuAlzheimer">
+              <i class="fa-solid fa-brain me-1"></i> Alzheimer
+            </a>
+          </li>
+        </ul>
+
+        <button id="themeToggle" aria-label="Canviar tema">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- PÀGINA PRINCIPAL -->
+  <main class="container py-5" id="vistaInici">
+
+    <!-- PORTADA -->
+    <section class="hero mb-5">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <div class="hero-label">
+            <i class="fa-solid fa-circle"></i>
+            PORTFOLIO PERSONAL
+          </div>
+
+          <h1>
+            Benvinguts a la<br>
+            <span class="gradient-text">pàgina de Badr-Eddin.</span>
+          </h1>
+
+          <p class="hero-description mt-4">
+            Descobreix els meus projectes, idees i creacions.
+          </p>
+
+          <button class="btn btn-main mt-3" id="bExplorarC">
+            <i class="fa-solid fa-code me-2"></i>
+            Explorar projectes
+          </button>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="hero-decoration">&lt;/&gt;</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LLISTA DE PROJECTES -->
+    <section id="llistaProjectes" class="mb-5" hidden>
+      <h2 class="section-title">Els meus projectes de programació</h2>
+      <p class="section-subtitle">
+        Selecciona el projecte que vols consultar.
+      </p>
+      <div class="row g-3" id="targetaProjectes"></div>
+    </section>
+
+    <!-- ELS MEUS PROJECTES -->
+    <section class="mb-5">
+      <h2 class="section-title">Els meus projectes</h2>
+      <p class="section-subtitle">
+        Un espai per mostrar les meves idees, treballs i creacions.
+      </p>
+
+      <div class="row g-4">
+
+        <div class="col-12">
+          <div class="project-card">
+            <div class="row align-items-center g-4">
+              <div class="col-md-2 text-center">
+                <div class="project-icon mx-auto">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+              </div>
+
+              <div class="col-md-7">
+                <h3>Programació</h3>
+                <p>
+                  Exercicis i projectes de programació utilitzant
+                  diferents llenguatges.
+                </p>
+                <span class="project-tag">
+                  C · Python · JavaScript
+                </span>
+              </div>
+
+              <div class="col-md-3">
+                <button class="btn btn-main w-100" id="bProjecteC">
+                  <i class="fa-solid fa-arrow-right me-2"></i>
+                  Veure projectes
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="project-card">
+            <div class="row align-items-center g-4">
+              <div class="col-md-2 text-center">
+                <div class="project-icon mx-auto">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+              </div>
+
+              <div class="col-md-7">
+                <h3>Malaltia d'Alzheimer</h3>
+                <p>
+                  Investigació sobre la proteïna beta-amiloide Aβ42
+                  i els tractaments actuals contra la malaltia d'Alzheimer.
+                </p>
+                <span class="project-tag">Biologia · Proteïnes · Aβ42</span>
+              </div>
+
+              <div class="col-md-3">
+                <button class="btn btn-main w-100" id="bAlzheimer">
+                  <i class="fa-solid fa-arrow-right me-2"></i>
+                  Veure projecte
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOBRE MI -->
+    <section class="about-box">
+      <div class="row align-items-center">
+        <div class="col-md-2 text-center mb-3 mb-md-0">
+          <i class="fa-solid fa-user-astronaut"
+             style="font-size:4rem;color:var(--accent2)"></i>
+        </div>
+
+        <div class="col-md-10">
+          <h2 c
