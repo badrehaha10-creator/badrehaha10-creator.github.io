@@ -324,39 +324,25 @@
       color: var(--accent2);
       text-decoration: underline;
     }
-    .protein-visual-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 20px;
+    .protein-viewer {
+      width: 100%;
+      height: 390px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #101827;
     }
     .protein-panel {
       background: var(--surface2);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px;
-      min-width: 0;
-    }
-    .protein-square {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      background: #101827;
-    }
-    .protein-viewer {
-      width: 100%;
+      padding: 12px;
       height: 100%;
-      min-height: 280px;
-      border-radius: 12px;
-      background: #101827;
     }
-    .protein-panel img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+    .protein-panel small {
+      color: var(--muted);
       display: block;
+      line-height: 1.5;
+      margin-top: 9px;
     }
     .treatment-grid {
       display: grid;
@@ -376,15 +362,8 @@
       color: var(--accent2);
     }
     @media (max-width: 767px) {
-      .protein-visual-grid {
-        grid-template-columns: 1fr;
-      }
-      .protein-viewer {
-        min-height: 280px;
-      }
-      .treatment-grid {
-        grid-template-columns: 1fr;
-      }
+      .protein-viewer { height: 340px; }
+      .treatment-grid { grid-template-columns: 1fr; }
       .hero {
         padding: 42px 25px;
       }
@@ -397,6 +376,7 @@
     }
   </style>
 </head>
+
 <body data-bs-theme="dark">
 
   <!-- MENU PRINCIPAL -->
@@ -689,7 +669,8 @@
       BADR-EDDIN · Programació C
     </footer>
   </main>
-    <!-- MALALTIA D'ALZHEIMER -->
+
+  <!-- MALALTIA D'ALZHEIMER -->
   <main class="container py-5" id="vistaAlzheimer" hidden>
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -707,235 +688,164 @@
       </button>
     </div>
 
-    <!-- 1. PROTEÏNA DIANA I TRACTAMENTS -->
+    <!-- 1. PROTEÏNA DIANA + MODEL 3D -->
     <section class="science-card">
-      <h2><i class="fa-solid fa-bullseye me-2"></i>1. La proteïna diana i els tractaments</h2>
-      <p>
-        En aquest treball ens centrem en la beta-amiloide Aβ42. És un pèptid
-        petit, format per 42 aminoàcids, que es produeix a partir d'una proteïna
-        més gran anomenada APP. Ens interessa perquè pot ajuntar-se amb altres
-        còpies i formar agregats que s'acumulen al cervell de les persones amb
-        Alzheimer.
-      </p>
-      <a class="science-source" href="https://doi.org/10.1046/j.1432-1033.2002.03271.x" target="_blank" rel="noopener">
-        Font: Crescenzi et al. (2002) · Estudi de l'estructura Aβ42
-      </a>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7">
+          <h2>
+            <i class="fa-solid fa-bullseye me-2"></i>
+            1. Proteïna diana: beta-amiloide (Aβ42)
+          </h2>
 
-      <div class="protein-visual-grid">
-        <article class="protein-panel">
-          <h3 class="h6 fw-bold mb-3"><i class="fa-solid fa-image me-2"></i>Imatge de la proteïna Aβ42</h3>
-          <div class="protein-square">
-            <img class="protein-photo"
-                 src="https://cdn.rcsb.org/images/structures/1iyt_models.jpeg"
-                 alt="Representació de l'estructura de la beta-amiloide Aβ42, PDB 1IYT"
-                 loading="lazy">
-          </div>
-          <small>
-            Imatge de l'estructura 1IYT, obtinguda per RMN. La imatge mostra
-            una de les conformacions estudiades.
-            <a href="https://www.rcsb.org/structure/1IYT" target="_blank" rel="noopener">Font: RCSB Protein Data Bank</a>.
-          </small>
-        </article>
+          <p>
+            La beta-amiloide Aβ42 és un pèptid format per 42 aminoàcids que prové
+            de la proteïna precursora APP. Es genera mitjançant l'acció de dos
+            enzims: la beta-secretasa i la gamma-secretasa. Aquesta molècula
+            s'estudia especialment pel seu comportament al cervell i per la seva
+            tendència a agrupar-se. Quan s'acumula, pot formar diferents
+            estructures, com oligòmers i fibril·les. Per aquest motiu, és una de
+            les principals dianes estudiades en la investigació de l'Alzheimer.
+          </p>
 
-        <article class="protein-panel">
-          <h3 class="h6 fw-bold mb-3"><i class="fa-solid fa-cube me-2"></i>Model 3D interactiu</h3>
-          <div class="protein-square">
+          <a class="science-source" href="https://doi.org/10.1046/j.1432-1033.2002.03271.x"
+             target="_blank" rel="noopener">
+            Font: Crescenzi et al. (2002), European Journal of Biochemistry · Llegir article
+            <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+          </a>
+
+          <p class="mt-3 mb-0">
+            <small class="text-body-secondary">
+              La figura 3D mostra l'estructura 1IYT, determinada mitjançant
+              ressonància magnètica nuclear (RMN) en unes condicions experimentals concretes.
+            </small>
+          </p>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="protein-panel">
             <div id="protein3d" class="protein-viewer"
                  role="img" aria-label="Model 3D interactiu de la proteïna beta-amiloide Aβ42">
               Carregant la proteïna...
             </div>
           </div>
-          <small>
-            Pots girar el model amb el ratolí i apropar-lo amb la roda.
-            El fitxer 1IYT conté diverses conformacions obtingudes per RMN.
-            <a href="https://www.rcsb.org/structure/1IYT" target="_blank" rel="noopener">Consultar estructura</a>.
-          </small>
-        </article>
+        </div>
       </div>
+    </section>
 
-      <h3 class="h5 fw-bold mt-4 mb-3">Tractaments que actuen sobre la beta-amiloide</h3>
+    <!-- 2. DEFINICIÓ D'ALZHEIMER -->
+    <section class="science-card">
+      <h2>
+        <i class="fa-solid fa-brain me-2"></i>
+        2. Què és la malaltia d'Alzheimer?
+      </h2>
+
       <p>
-        Actualment no hi ha una cura definitiva per a l'Alzheimer. Tot i això,
-        hi ha tractaments que actuen sobre la beta-amiloide i que, en alguns
-        casos inicials, poden alentir una mica l'evolució de la malaltia.
+        La malaltia d'Alzheimer és una malaltia neurodegenerativa progressiva
+        que afecta el funcionament del cervell. Es caracteritza per un
+        deteriorament gradual de la memòria, el pensament i altres capacitats
+        cognitives. Al cervell es poden acumular plaques de beta-amiloide i
+        agregats de proteïna tau. Aquests canvis estan relacionats amb
+        alteracions i pèrdua de connexions entre les neurones. Amb el temps,
+        la malaltia pot dificultar la realització de les activitats quotidianes.
       </p>
+
+      <a class="science-source" href="https://www.nature.com/articles/s41572-021-00269-y"
+         target="_blank" rel="noopener">
+        Font: Knopman et al. (2021), Nature Reviews Disease Primers · Llegir article
+        <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+      </a>
+    </section>
+
+    <!-- 3. PAPER DE L'Aβ42 -->
+    <section class="science-card">
+      <h2>
+        <i class="fa-solid fa-diagram-project me-2"></i>
+        3. Què fa l'Aβ42 en la malaltia d'Alzheimer?
+      </h2>
+
+      <p>
+        En la malaltia d'Alzheimer, el pèptid Aβ42 pot agrupar-se i formar
+        estructures anomenades oligòmers i fibril·les. Alguns d'aquests agregats
+        poden resultar perjudicials per a les neurones. Poden interferir en la
+        comunicació entre les cèl·lules nervioses i afectar les connexions
+        sinàptiques. L'acumulació de beta-amiloide contribueix als canvis
+        patològics del cervell. Per això, els investigadors estudien com
+        modificar aquest procés d'agregació.
+      </p>
+
+      <a class="science-source" href="https://doi.org/10.2174/156720511798192682"
+         target="_blank" rel="noopener">
+        Font: Rigacci et al. (2011), Current Alzheimer Research · Llegir article
+        <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+      </a>
+    </section>
+
+    <!-- 4. TRACTAMENTS ACTUALS -->
+    <section class="science-card">
+      <h2>
+        <i class="fa-solid fa-flask me-2"></i>
+        4. Existeix una cura per a l'Alzheimer?
+      </h2>
+
+      <p>
+        Actualment, no existeix una cura definitiva per a la malaltia
+        d'Alzheimer. Tanmateix, s'han desenvolupat tractaments que actuen sobre
+        la beta-amiloide i que poden alentir el deteriorament en algunes
+        persones amb Alzheimer en fases inicials. Aquests medicaments no
+        eliminen completament la malaltia ni recuperen les capacitats que ja
+        s'han perdut. Dos exemples estudiats en assaigs clínics són el
+        lecanemab i el donanemab.
+      </p>
+
       <div class="treatment-grid">
         <article class="treatment-item">
-          <h3>Lecanemab</h3>
+          <h3>Lecanemab (Leqembi)</h3>
           <p>
-            És un anticòs que reconeix algunes formes agrupades de beta-amiloide
-            i ajuda a retirar-les. En l'assaig clínic publicat, va alentir el
-            deteriorament en persones amb Alzheimer inicial.
+            És un anticòs que s'uneix a formes agregades solubles de beta-amiloide
+            i ajuda a reduir-ne la quantitat al cervell. En un assaig clínic amb
+            persones en fases inicials, va reduir els marcadors d'amiloide i va
+            alentir moderadament el deteriorament cognitiu i funcional.
           </p>
-          <a class="science-source" href="https://doi.org/10.1056/NEJMoa2212948" target="_blank" rel="noopener">Font: van Dyck et al. (2023) · Llegir estudi</a>
+
+          <a class="science-source" href="https://doi.org/10.1056/NEJMoa2212948"
+             target="_blank" rel="noopener">
+            Font: van Dyck et al. (2023), The New England Journal of Medicine · Llegir estudi
+            <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+          </a>
         </article>
+
         <article class="treatment-item">
-          <h3>Donanemab</h3>
+          <h3>Donanemab (Kisunla)</h3>
           <p>
-            També és un anticòs. S'uneix a plaques de beta-amiloide i ajuda a
-            eliminar-ne una part. En l'assaig clínic, va alentir la progressió
+            És un anticòs dissenyat per reconèixer i ajudar a eliminar plaques
+            de beta-amiloide del cervell. En un assaig clínic amb persones en
+            fases inicials, va reduir les plaques i va alentir la progressió
             dels símptomes en els grups estudiats.
           </p>
-          <a class="science-source" href="https://doi.org/10.1001/jama.2023.13239" target="_blank" rel="noopener">Font: Sims et al. (2023) · Llegir estudi</a>
+
+          <a class="science-source" href="https://doi.org/10.1001/jama.2023.13239"
+             target="_blank" rel="noopener">
+            Font: Sims et al. (2023), JAMA · Llegir estudi
+            <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+          </a>
         </article>
       </div>
-      <p class="mt-3 mb-0"><small class="text-body-secondary">Aquests medicaments no curen la malaltia i necessiten seguiment mèdic.</small></p>
-    </section>
 
-    <!-- 2. DOCKING, REDOCKING I ZONES D'INTERACCIÓ -->
-    <section class="science-card">
-      <h2><i class="fa-solid fa-puzzle-piece me-2"></i>2. Docking, redocking i zones d'interacció</h2>
-      <p>
-        El docking molecular és una simulació que prova com podria encaixar
-        una molècula en una altra. En el nostre cas, ens serviria per estudiar
-        si alguna molècula petita podria unir-se a l'Aβ42 i influir en la seva
-        tendència a agrupar-se.
+      <p class="mt-3 mb-0">
+        <small class="text-body-secondary">
+          Aquests tractaments requereixen valoració i seguiment mèdic perquè
+          poden provocar efectes adversos importants. No són una cura i no
+          són adequats per a totes les persones.
+        </small>
       </p>
-      <p>
-        El redocking serveix per comprovar si el programa és capaç de recuperar
-        la posició d'una molècula que ja apareix unida a una proteïna en una
-        estructura experimental. El model 1IYT que fem servir és una estructura
-        de l'Aβ42 obtinguda per RMN i no té cap fàrmac unit. Per això, no podem
-        fer el redocking clàssic directament amb aquest fitxer.
-      </p>
-      <p>
-        Tampoc podem marcar quatre punts d'unió com si ja els haguéssim trobat.
-        L'Aβ42 és flexible i pot tenir formes diferents. Les possibles zones
-        d'interacció s'haurien d'estudiar després de triar una molècula i fer
-        una simulació; per tant, no presentem cavitats ni resultats que encara
-        no hem calculat.
-      </p>
-      <a class="science-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3503341/" target="_blank" rel="noopener">
-        Font: Lemkul i Bevan (2012) · Simulacions moleculars de l'Aβ
-      </a>
-      <br>
-      <a class="science-source" href="https://www.rcsb.org/structure/1IYT" target="_blank" rel="noopener">
-        Font: RCSB Protein Data Bank · Estructura 1IYT
-      </a>
-    </section>
-
-    <!-- 3. ENERGIA D'UNIÓ -->
-    <section class="science-card">
-      <h2><i class="fa-solid fa-bolt me-2"></i>3. Energia d'unió (afinitat)</h2>
-      <p>
-        Quan es fa docking, el programa calcula una puntuació per estimar com
-        de favorable podria ser la unió entre dues molècules. Sovint aquesta
-        puntuació s'expressa en kcal/mol. En general, dins del mateix programa
-        i amb les mateixes condicions, un valor més negatiu indica una unió
-        prevista més favorable.
-      </p>
-      <p>
-        Aquest resultat és només una estimació de l'ordinador: no demostra que
-        una molècula funcioni com a medicament. Com que encara no hem fet una
-        simulació amb una molècula concreta, no posem cap valor d'energia ni
-        cap resultat inventat.
-      </p>
-      <a class="science-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3503341/" target="_blank" rel="noopener">
-        Font: Lemkul i Bevan (2012) · Simulació i estudi de l'agregació de l'Aβ
-      </a>
-    </section>
-
-    <!-- 4. MECANISME D'ACCIÓ -->
-    <section class="science-card">
-      <h2><i class="fa-solid fa-diagram-project me-2"></i>4. Mecanisme d'acció: com participa l'Aβ42 en l'Alzheimer?</h2>
-      <p>
-        L'Aβ42 es forma quan la proteïna APP es talla amb l'ajuda de dos enzims,
-        la beta-secretasa i la gamma-secretasa. Una vegada formada, aquesta
-        molècula pot ajuntar-se amb altres còpies i començar a formar agregats.
-      </p>
-      <div class="treatment-grid">
-        <article class="treatment-item">
-          <h3>1. Formació</h3>
-          <p>L'APP es talla i pot alliberar pèptids beta-amiloides, entre ells l'Aβ42.</p>
-        </article>
-        <article class="treatment-item">
-          <h3>2. Agrupació</h3>
-          <p>Les molècules d'Aβ42 s'uneixen i formen petits grups anomenats oligòmers. Més endavant també poden formar fibril·les.</p>
-        </article>
-        <article class="treatment-item">
-          <h3>3. Efecte sobre les neurones</h3>
-          <p>Alguns agregats poden alterar la comunicació entre neurones i afectar les seves connexions.</p>
-        </article>
-        <article class="treatment-item">
-          <h3>4. Tractaments</h3>
-          <p>Medicaments com el lecanemab i el donanemab s'uneixen a formes de beta-amiloide i ajuden a reduir-ne la quantitat.</p>
-        </article>
-      </div>
-      <a class="science-source" href="https://www.nature.com/articles/s41572-021-00269-y" target="_blank" rel="noopener">
-        Font: Knopman et al. (2021) · Revisió sobre la malaltia d'Alzheimer
-      </a>
-    </section>
-
-    <!-- 5. EINES DE SIMULACIÓ -->
-    <section class="science-card">
-      <h2><i class="fa-solid fa-laptop-code me-2"></i>5. Eines de visualització i simulació</h2>
-      <div class="treatment-grid">
-        <article class="treatment-item">
-          <h3>RCSB Protein Data Bank</h3>
-          <p>És la base de dades d'on hem obtingut l'estructura 1IYT de la beta-amiloide Aβ42.</p>
-          <a class="science-source" href="https://www.rcsb.org/structure/1IYT" target="_blank" rel="noopener">Consultar 1IYT</a>
-        </article>
-        <article class="treatment-item">
-          <h3>3Dmol.js</h3>
-          <p>És la biblioteca que fa possible veure i girar el model 3D directament dins d'aquesta pàgina.</p>
-          <a class="science-source" href="https://3dmol.org/" target="_blank" rel="noopener">Web oficial</a>
-        </article>
-        <article class="treatment-item">
-          <h3>UCSF ChimeraX</h3>
-          <p>És un programa que permet obrir estructures de proteïnes, observar-les i estudiar-ne diferents parts.</p>
-          <a class="science-source" href="https://www.cgl.ucsf.edu/chimerax/" target="_blank" rel="noopener">Web oficial</a>
-        </article>
-        <article class="treatment-item">
-          <h3>Open Babel i QuickVina</h3>
-          <p>Open Babel serveix per convertir fitxers moleculars i QuickVina és una eina que pot calcular possibles unions per docking.</p>
-          <a class="science-source" href="https://openbabel.org/" target="_blank" rel="noopener">Open Babel</a>
-          <span class="text-body-secondary mx-1">·</span>
-          <a class="science-source" href="https://qvina.github.io/" target="_blank" rel="noopener">QuickVina</a>
-        </article>
-      </div>
-      <p class="mt-3 mb-0"><small class="text-body-secondary">En aquesta web ja tenim el visor 3D. Les altres eines són opcions per fer estudis més endavant; encara no hem presentat cap simulació feta amb elles.</small></p>
-    </section>
-
-    <!-- 6. REFERÈNCIES -->
-    <section class="science-card">
-      <h2><i class="fa-solid fa-book-open me-2"></i>6. Referències bibliogràfiques (APA 7)</h2>
-      <ol class="mb-0">
-        <li class="mb-3">
-          Crescenzi, O., Tomaselli, S., Guerrini, R., Salvadori, S., D'Ursi, A. M., Temussi, P. A., &amp; Picone, D. (2002). Solution structure of the Alzheimer amyloid β-peptide (1–42) in an apolar microenvironment. <em>European Journal of Biochemistry, 269</em>(22), 5642–5648.
-          <a class="science-source" href="https://doi.org/10.1046/j.1432-1033.2002.03271.x" target="_blank" rel="noopener">https://doi.org/10.1046/j.1432-1033.2002.03271.x</a>
-        </li>
-        <li class="mb-3">
-          Knopman, D. S., Amieva, H., Petersen, R. C., Chételat, G., Holtzman, D. M., Hyman, B. T., Nixon, R. A., &amp; Jones, D. T. (2021). Alzheimer disease. <em>Nature Reviews Disease Primers, 7</em>, 33.
-          <a class="science-source" href="https://doi.org/10.1038/s41572-021-00269-y" target="_blank" rel="noopener">https://doi.org/10.1038/s41572-021-00269-y</a>
-        </li>
-        <li class="mb-3">
-          Lemkul, J. A., &amp; Bevan, D. R. (2012). The role of molecular simulations in the development of inhibitors of amyloid β-peptide aggregation for the treatment of Alzheimer's disease. <em>ACS Chemical Neuroscience, 3</em>(11), 845–856.
-          <a class="science-source" href="https://doi.org/10.1021/cn300091a" target="_blank" rel="noopener">https://doi.org/10.1021/cn300091a</a>
-        </li>
-        <li class="mb-3">
-          Rigacci, S., Guidotti, V., Bucciantini, M., Nichino, D., Relini, A., Berti, A., &amp; Stefani, M. (2011). Aβ(1-42) aggregates into non-toxic amyloid assemblies in the presence of the natural polyphenol oleuropein aglycon. <em>Current Alzheimer Research, 8</em>(8), 841–852.
-          <a class="science-source" href="https://doi.org/10.2174/156720511798192682" target="_blank" rel="noopener">https://doi.org/10.2174/156720511798192682</a>
-        </li>
-        <li class="mb-3">
-          van Dyck, C. H., Swanson, C. J., Aisen, P., Bateman, R. J., Chen, C., Gee, M., Kanekiyo, M., Li, D., Reyderman, L., Cohen, S., Froelich, L., Katayama, S., Sabbagh, M., Vellas, B., Watson, D., Dhadda, S., Irizarry, M., Kramer, L. D., &amp; Iwatsubo, T. (2023). Lecanemab in early Alzheimer's disease. <em>The New England Journal of Medicine, 388</em>(1), 9–21.
-          <a class="science-source" href="https://doi.org/10.1056/NEJMoa2212948" target="_blank" rel="noopener">https://doi.org/10.1056/NEJMoa2212948</a>
-        </li>
-        <li class="mb-3">
-          Sims, J. R., Zimmer, J. A., Evans, C. D., et al. (2023). Donanemab in early symptomatic Alzheimer disease: The TRAILBLAZER-ALZ 2 randomized clinical trial. <em>JAMA, 330</em>(6), 512–527.
-          <a class="science-source" href="https://doi.org/10.1001/jama.2023.13239" target="_blank" rel="noopener">https://doi.org/10.1001/jama.2023.13239</a>
-        </li>
-        <li>
-          RCSB Protein Data Bank. (2003). <em>Solution structure of the Alzheimer's disease amyloid beta-peptide (1-42)</em> (PDB ID: 1IYT).
-          <a class="science-source" href="https://doi.org/10.2210/pdb1IYT/pdb" target="_blank" rel="noopener">https://doi.org/10.2210/pdb1IYT/pdb</a>
-        </li>
-      </ol>
     </section>
 
     <footer class="footer">
       BADR-EDDIN · Projecte sobre la malaltia d'Alzheimer
     </footer>
   </main>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
 
   <script>
