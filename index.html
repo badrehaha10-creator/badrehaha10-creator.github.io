@@ -428,12 +428,29 @@
       padding: 1rem;
     }
     .protein-inline-card .protein-viewer {
-      min-height: 330px;
-      height: 330px;
-      width: 100%;
-      border-radius: .75rem;
-      overflow: hidden;
-    }
+  position: relative;
+  min-height: 330px;
+  height: 330px;
+  width: 100%;
+  border-radius: .75rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#protein3d {
+  position: relative !important;
+  width: 100% !important;
+  height: 330px !important;
+  min-height: 330px !important;
+  overflow: hidden !important;
+  background: #101827;
+}
+
+#protein3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
     .neuron-illustration {
       display: flex;
       align-items: center;
@@ -1039,50 +1056,63 @@
         .replace(/system\(\s*"pause"\s*\)\s*;/g, '');
     }
 
-    /* Carregar el model 3D de la proteïna */
-    let visorProteina = null;
+/* Carregar el model 3D de la proteïna */
+let visorProteina = null;
 
-    async function carregaProteina() {
-      const zona = $("protein3d");
+async function carregaProteina() {
+    const zona = $("protein3d");
+    if (!zona) return;
 
-      if (visorProteina) {
-        visorProteina.resize();
-        return;
-      }
-
-      if (!window.$3Dmol) {
+    if (!window.$3Dmol) {
         zona.textContent = "No s'ha pogut carregar el visor 3D.";
         return;
-      }
+    }
 
-      try {
-        const resposta = await fetch("https://raw.githubusercontent.com/badrehaha10-creator/badrehaha10-creator.github.io/main/1IYT.pdb");
+    if (zona.offsetWidth < 100 || zona.offsetHeight < 100) {
+        requestAnimationFrame(carregaProteina);
+        return;
+    }
+
+    if (visorProteina) {
+        visorProteina.resize();
+        visorProteina.render();
+        return;
+    }
+
+    try {
+        zona.textContent = "Carregant l'estructura 3D...";
+
+        const resposta = await fetch(
+            "https://files.rcsb.org/download/1IYT.pdb"
+        );
 
         if (!resposta.ok) {
-          throw new Error("No s'ha trobat el model.");
+            throw new Error("Error descarregant la proteïna");
         }
 
         const pdb = await resposta.text();
-        zona.textContent = "";
+        zona.innerHTML = "";
 
         visorProteina = $3Dmol.createViewer(zona, {
-          backgroundColor: "#101827",
-          antialias: true
+            backgroundColor: "#101827",
+            antialias: true
         });
 
         visorProteina.addModel(pdb, "pdb");
-
         visorProteina.setStyle({}, {
-          cartoon: { color: "spectrum" }
+            cartoon: { color: "spectrum" }
         });
 
         visorProteina.zoomTo();
+        visorProteina.resize();
         visorProteina.render();
 
-      } catch (error) {
-        zona.textContent = "No s'ha pogut carregar la proteïna. Torna-ho a provar més tard.";
-      }
+    } catch (error) {
+        visorProteina = null;
+        zona.textContent = "Error carregant la proteïna. Torna-ho a provar.";
+        console.error(error);
     }
+}
 
     /* Canviar d’apartat */
     function vista(v) {
