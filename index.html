@@ -419,7 +419,36 @@
       .science-photo { height: 230px; }
     }
 
-  </style>
+  
+
+    .protein-inline-card {
+      background: rgba(127, 145, 190, 0.08);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+    .protein-inline-card .protein-viewer {
+      min-height: 330px;
+      height: 330px;
+      width: 100%;
+      border-radius: .75rem;
+      overflow: hidden;
+    }
+    .neuron-illustration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: .5rem;
+      background: #101b31;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .neuron-illustration svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+</style>
 </head>
 
 <body data-bs-theme="dark">
@@ -735,26 +764,6 @@
       </button>
     </div>
 
-    <!-- VISOR 3D: SEMPRE A DALT, ABANS DE LES EXPLICACIONS -->
-    <section class="science-card protein-top-card">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div>
-          <h2 class="mb-1"><i class="fa-solid fa-cube me-2"></i>Estructura tridimensional de la beta-amiloide</h2>
-          <p class="mb-0">Model molecular interactiu · Fitxer 1IYT.pdb</p>
-        </div>
-        <span class="project-tag">Aβ42 · 42 aminoàcids</span>
-      </div>
-      <div id="protein3d" class="protein-viewer" aria-label="Visor 3D interactiu de la beta-amiloide Aβ42">
-        Carregant l'estructura 3D...
-      </div>
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-        <small class="text-body-secondary">Arrossega el ratolí per girar el model i utilitza la roda per ampliar o allunyar.</small>
-        <a class="science-source" href="https://www.rcsb.org/structure/1IYT" target="_blank" rel="noopener">
-          Consultar fitxa 1IYT al Protein Data Bank <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-        </a>
-      </div>
-    </section>
-
     <!-- 1. PROTEÏNA DIANA -->
     <section class="science-card">
       <div class="row g-4 align-items-center">
@@ -768,8 +777,19 @@
           </a>
         </div>
         <div class="col-lg-5">
-          <img class="science-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Amyloid-beta.png" alt="Representació de la beta-amiloide" loading="lazy">
-          <small class="text-body-secondary">Representació de la beta-amiloide. Imatge: Wikimedia Commons.</small>
+          <div class="protein-inline-card">
+            <h3 class="h5 fw-bold mb-2"><i class="fa-solid fa-cube me-2"></i>Model 3D de la beta-amiloide</h3>
+            <p class="small text-body-secondary mb-3">Estructura molecular interactiva Aβ42 · 1IYT</p>
+            <div id="protein3d" class="protein-viewer" aria-label="Visor 3D interactiu de la beta-amiloide Aβ42">
+              Carregant l'estructura 3D...
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+              <small class="text-body-secondary">Arrossega per girar i utilitza la roda per ampliar.</small>
+              <a class="science-source" href="https://www.rcsb.org/structure/1IYT" target="_blank" rel="noopener">
+                Fitxa 1IYT <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -823,8 +843,37 @@
           </a>
         </div>
         <div class="col-lg-5">
-          <img class="science-photo" src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Neuron%2C_illustration.jpg" alt="Il·lustració d'una neurona" loading="lazy">
-          <small class="text-body-secondary">Il·lustració d'una neurona. Imatge: Wikimedia Commons.</small>
+          <div class="science-photo neuron-illustration" role="img" aria-label="Esquema d'una neurona i les seves connexions sinàptiques">
+            <svg viewBox="0 0 620 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="neuronBody" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#b58cff"/>
+                </linearGradient>
+                <linearGradient id="axon" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#8294ff"/><stop offset="1" stop-color="#46c8bd"/>
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="604" height="374" rx="22" fill="#101b31"/>
+              <g fill="none" stroke="#9aaeff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M170 195 C125 160 105 120 68 92 M150 174 C128 125 142 86 128 53 M145 208 C100 230 75 265 48 300 M180 220 C155 270 162 310 142 344 M202 162 C220 120 248 96 266 65"/>
+              </g>
+              <circle cx="185" cy="194" r="57" fill="url(#neuronBody)" stroke="#d7ddff" stroke-width="4"/>
+              <circle cx="185" cy="194" r="21" fill="#28345f" stroke="#e4e8ff" stroke-width="3"/>
+              <path d="M240 195 C310 195 350 190 420 190" fill="none" stroke="url(#axon)" stroke-width="16" stroke-linecap="round"/>
+              <path d="M420 190 C455 150 475 126 518 112 M420 190 C464 204 488 225 540 240 M420 190 C455 250 468 286 510 316" fill="none" stroke="#4cc9bd" stroke-width="9" stroke-linecap="round"/>
+              <g fill="#f3bd65" stroke="#fff0cf" stroke-width="2">
+                <circle cx="434" cy="184" r="8"/><circle cx="447" cy="196" r="7"/><circle cx="459" cy="185" r="6"/>
+                <circle cx="478" cy="151" r="5"/><circle cx="491" cy="232" r="5"/><circle cx="479" cy="278" r="5"/>
+              </g>
+              <g fill="#e8edff" font-family="Arial,sans-serif" font-size="17">
+                <text x="54" y="35">Dendrites</text><text x="150" y="280">Cos cel·lular</text>
+                <text x="300" y="166">Axó</text><text x="452" y="70">Sinapsi</text>
+              </g>
+              <path d="M468 82 L468 130" stroke="#e8edff" stroke-width="2" stroke-dasharray="4 5"/>
+              <text x="310" y="350" fill="#cbd5f5" font-family="Arial,sans-serif" font-size="16">Esquema simplificat de la comunicació neuronal</text>
+            </svg>
+          </div>
+          <small class="text-body-secondary">Esquema il·lustratiu propi d'una neurona i la connexió sinàptica (no és una imatge microscòpica).</small>
         </div>
       </div>
     </section>
